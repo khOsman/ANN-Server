@@ -7,6 +7,8 @@ import usersRouter from "./routes/users.js";
 import impersonationRouter from "./routes/impersonation.js";
 import participantsRouter from "./routes/participants.js";
 import biRouter from "./routes/bi.js";
+import participantPortalRouter from "./routes/participantPortal.js";
+import batchesRouter from "./routes/batches.js";
 
 const app = express();
 
@@ -28,6 +30,8 @@ app.use("/api/users", usersRouter);
 app.use("/api/impersonation", impersonationRouter);
 app.use("/api/participants", participantsRouter);
 app.use("/api/bi", biRouter);
+app.use("/api/participant", participantPortalRouter);
+app.use("/api/batches", batchesRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: "Not found." });
