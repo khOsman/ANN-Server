@@ -159,6 +159,31 @@ export function requireSuperAdmin(req, res, next) {
   return next();
 }
 
+// A participant signed in (today, through an admin's "Log in as"): the
+// token's uid is the participant document's ID. Loads that document so the
+// handler can check enrollment and cohort without trusting the client.
+export async function requireParticipant(req, res, next) {
+  const uid = req.authUser?.uid;
+
+  if (!uid) {
+    return res.status(401).json({ error: "Missing authenticated user." });
+  }
+
+  try {
+    const snap = await db.collection(COLLECTIONS.PARTICIPANTS).doc(uid).get();
+
+    if (!snap.exists) {
+      return res.status(403).json({ error: "No participant profile found." });
+    }
+
+    req.participant = { ...snap.data(), id: snap.id };
+    return next();
+  } catch (err) {
+    console.error("Failed to load participant profile:", err);
+    return res.status(500).json({ error: "Failed to verify participant." });
+  }
+}
+
 export async function requireActiveChampion(req, res, next) {
   const uid = req.authUser?.uid;
 
