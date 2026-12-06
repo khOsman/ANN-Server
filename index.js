@@ -9,6 +9,8 @@ import participantsRouter from "./routes/participants.js";
 import biRouter from "./routes/bi.js";
 import participantPortalRouter from "./routes/participantPortal.js";
 import batchesRouter from "./routes/batches.js";
+import classroomRouter from "./routes/classroom.js";
+import championClassroomRouter from "./routes/championClassroom.js";
 
 const app = express();
 
@@ -32,6 +34,8 @@ app.use("/api/participants", participantsRouter);
 app.use("/api/bi", biRouter);
 app.use("/api/participant", participantPortalRouter);
 app.use("/api/batches", batchesRouter);
+app.use("/api/classroom", classroomRouter);
+app.use("/api/champion/classroom", championClassroomRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: "Not found." });
