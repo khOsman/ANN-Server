@@ -11,4 +11,5 @@ export const COLLECTIONS = {
   AUDIT_LOG: "audit_log",
   BATCHES: "batches",
   ASSESSMENT_RESULTS: "assessment_results",
+  CLASS_SESSIONS: "class_sessions",
 };

@@ -13,6 +13,7 @@ import {
   isClassroomUnlocked,
   isEnrolled,
 } from "../services/participantQuests.js";
+import { isBatchOpen, loadSessions } from "../services/classroom.js";
 
 // The participant's own quests after enrolling: pre-assessment and batch
 // choice. Everything is checked here against the stored participant record,
@@ -300,6 +301,57 @@ router.post("/batch", async (req, res) => {
   } catch (err) {
     console.error("Choose batch failed:", err);
     return res.status(500).json({ error: "Failed to choose the batch." });
+  }
+});
+
+// The participant's classroom: their batch, its Facilitators and the 10
+// sessions. A session's content (description, details, links) is sent only
+// once the batch has opened it; a locked session shows just its title.
+router.get("/classroom", async (req, res) => {
+  const participant = req.participant;
+
+  if (!isEnrolled(participant)) return notEnrolled(res);
+
+  if (participant.classroom_unlocked !== true || !participant.batch_id) {
+    return res.status(403).json({ error: "The classroom opens once you have chosen a batch and finished the pre-assessment." });
+  }
+
+  try {
+    const batchSnap = await db.collection(COLLECTIONS.BATCHES).doc(participant.batch_id).get();
+
+    if (!batchSnap.exists) return res.status(404).json({ error: "Your batch could not be found." });
+
+    const batch = batchSnap.data();
+    const cohortSnap = await db.collection(COLLECTIONS.COHORTS).doc(batch.cohort_id || "-").get();
+
+    if (batch.cohort_id !== participant.cohort_id || !isBatchOpen(batch, cohortSnap.exists ? cohortSnap.data() : null)) {
+      return res.status(403).json({ error: "Your batch is not open yet." });
+    }
+
+    const opened = Number(batch.sessions_unlocked) || 0;
+    const sessions = (await loadSessions(batch.cohort_id)).map((session) =>
+      session.number <= opened
+        ? { ...session, unlocked: true }
+        : { number: session.number, title: session.title, unlocked: false }
+    );
+
+    return res.status(200).json({
+      batch: {
+        name: batch.name || "",
+        start_date: batch.start_date || "",
+        session_days: batch.session_days || "",
+        start_time: batch.start_time || "",
+        end_time: batch.end_time || "",
+        venue: batch.venue || "",
+        facilitator_name: batch.facilitator_name || "",
+        co_facilitator_name: batch.co_facilitator_name || "",
+        sessions_unlocked: opened,
+      },
+      sessions,
+    });
+  } catch (err) {
+    console.error("Failed to load the classroom:", err);
+    return res.status(500).json({ error: "Failed to load the classroom." });
   }
 });
 
