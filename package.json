@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "ANN MIS backend API — trusted Firebase Admin SDK operations (account provisioning, approvals) for the ann-mis-web frontend.",
+  "description": "BYP MIS backend API — trusted Firebase Admin SDK operations (account provisioning, approvals) for the ann-mis-web frontend.",
   "main": "index.js",
   "scripts": {
     "dev": "node --watch index.js",
