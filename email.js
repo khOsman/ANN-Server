@@ -112,10 +112,10 @@ export async function sendUserAccessUpdateEmail({ to, name, role, permissions })
   await sendViaBrevo({
     to,
     name,
-    subject: "Your Amra Notun Network MIS access has been updated",
+    subject: "Your BYP MIS access has been updated",
     htmlContent: `
       <p>Hi ${name},</p>
-      <p>Your access to the Amra Notun Network MIS has been updated by an administrator.</p>
+      <p>Your access to the BYP MIS has been updated by an administrator.</p>
       <p><strong>Role:</strong> ${roleLabel}</p>
       <p><strong>Feature Access:</strong></p>
       ${featuresList}
