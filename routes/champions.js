@@ -14,6 +14,7 @@ import {
 import {
   loadCallerProfile,
   requireAuth,
+  requireAdmin,
   requireAnyPermission,
   requirePermission,
   requireSuperAdmin,
@@ -134,6 +135,7 @@ router.post(
   requireAuth,
   loadCallerProfile,
   requirePermission("champions"),
+  requireAdmin,
   async (req, res) => {
     const { id } = req.params;
 
@@ -176,6 +178,7 @@ router.post(
   requireAuth,
   loadCallerProfile,
   requirePermission("champions"),
+  requireAdmin,
   async (req, res) => {
     const { id } = req.params;
 
@@ -218,6 +221,7 @@ router.post(
   requireAuth,
   loadCallerProfile,
   requirePermission("champions"),
+  requireAdmin,
   async (req, res) => {
     const { id } = req.params;
     const { rejectionReason } = req.body || {};
@@ -255,6 +259,7 @@ router.post(
   requireAuth,
   loadCallerProfile,
   requirePermission("champions"),
+  requireAdmin,
   async (req, res) => {
     const { id } = req.params;
 
@@ -390,6 +395,7 @@ router.post(
   requireAuth,
   loadCallerProfile,
   requirePermission("champions"),
+  requireAdmin,
   async (req, res) => {
     const { id } = req.params;
 
